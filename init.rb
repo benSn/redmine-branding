@@ -6,6 +6,8 @@
 #                     auf Wunsch je Benutzer (Mein Konto)
 #   Anmeldeseite      Logo über dem Login-Formular (abschaltbar)
 #   Favicon           ersetzt das Favicon des Themes
+#   Farben            Primärfarbe (Buttons, Reiter) und Farbe je Tracker
+#                     (Plakette in der Tracker-Spalte)
 #
 # Einstellungen unter Administration → Branding.
 
@@ -24,7 +26,8 @@ Redmine::Plugin.register :redmine_branding do
   # Einstellungen haben deshalb eine eigene Seite in der Administration.
   settings default: {
     'logo' => nil, 'favicon' => nil, 'login_logo' => '1',
-    'logo_link' => 'my_page', 'logo_link_url' => ''
+    'logo_link' => 'my_page', 'logo_link_url' => '',
+    'primary_color' => '', 'tracker_colors' => {}
   }
 
   menu :admin_menu, :redmine_branding,
@@ -36,7 +39,8 @@ end
 
 # Hook-Klasse laden, damit sie sich bei Redmine registriert (Zeitwerk lädt
 # lib/ nur bei Bedarf), das Favicon für alle Seiten umstellen und die
-# Benutzereinstellung "Logo verlinkt auf" ergänzen
+# Benutzereinstellung "Logo verlinkt auf" ergänzen; Tracker-Spalte mit Farbe
 RedmineBranding::Hooks
 ApplicationHelper.prepend(RedmineBranding::FaviconHelper) unless ApplicationHelper < RedmineBranding::FaviconHelper
+QueriesHelper.prepend(RedmineBranding::QueriesHelperPatch) unless QueriesHelper < RedmineBranding::QueriesHelperPatch
 UserPreference.include(RedmineBranding::UserPreferencePatch) unless UserPreference < RedmineBranding::UserPreferencePatch

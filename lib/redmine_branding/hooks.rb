@@ -9,6 +9,8 @@ module RedmineBranding
   # Themes, die das Logo selbst darstellen, setzen data-branding-logo="theme"
   # an <html>; dann fügt branding.js nichts ein und das Theme liest die
   # Meta-Tags.
+  #   <style id="branding-colors"> + branding.css, nur wenn Farben gesetzt
+  #     sind (siehe Colors)
   #
   # Anmeldeseite: Logo über dem Formular (abschaltbar).
   # Mein Konto / Benutzer bearbeiten: Einstellung "Logo verlinkt auf".
@@ -19,11 +21,14 @@ module RedmineBranding
       tags = [tag.meta(name: 'branding-logo-link', content: url, data: { label: label })]
 
       logo = Asset.new('logo').current
+      colors = Colors.css
       if logo
         tags << tag.meta(name: 'branding-logo', content: controller.branding_asset_path('logo', v: logo['digest']))
-        tags << stylesheet_link_tag('branding', plugin: 'redmine_branding')
-        tags << javascript_include_tag('branding', plugin: 'redmine_branding', defer: true)
       end
+      tags << stylesheet_link_tag('branding', plugin: 'redmine_branding') if logo || colors.present?
+      tags << javascript_include_tag('branding', plugin: 'redmine_branding', defer: true) if logo
+      # Nur geprüfte Hex-Farben (Colors.normalize), daher unbedenklich
+      tags << tag.style(colors.html_safe, id: 'branding-colors') if colors.present?
 
       safe_join(tags, "\n")
     end

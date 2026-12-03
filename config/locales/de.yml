@@ -32,6 +32,11 @@ de:
   text_branding_logo_link_url_placeholder: https://… oder /projects/…
   error_branding_logo_link_url: Bitte eine gültige eigene Adresse angeben (beginnend mit / oder https://).
 
+  label_branding_colors: Farben
+  field_branding_primary_color: Primärfarbe
+  text_branding_primary_color_hint: Für Buttons und den ausgewählten Reiter. Ohne Haken gilt die Farbe des Themes; die Schriftfarbe (weiß oder schwarz) ergibt sich automatisch.
+  text_branding_tracker_colors_hint: Angehakte Tracker erscheinen in der Tracker-Spalte von Listen als farbige Plakette.
+
   error_branding_blank: Bitte eine Datei auswählen.
   error_branding_too_large: Die Datei ist größer als %{size}.
   error_branding_type: Dieses Dateiformat wird hier nicht unterstützt.

@@ -9,6 +9,10 @@ independent of the selected theme:
   address), as a default for everyone and, if they like, per user under *My account*.
 - **Logo on the login page** above the form (can be switched off).
 - **Favicon** – replaces the theme's favicon.
+- **Primary colour** for buttons and the selected tab; the text colour (white or black)
+  follows from the contrast.
+- **Tracker colours** – trackers with a colour are shown as a coloured badge in the
+  tracker column of lists (issues, spent time …).
 
 Tested with Redmine's themes Default, Alternate and Classic, and with
 [Klar](https://github.com/stbt-de/redmine-klar-theme), which styles the logo itself.
@@ -82,6 +86,10 @@ The plugin requires Redmine 6.0 or later.
   `Content-Security-Policy: sandbox`, so embedded scripts do not run.
 - The favicon replaces Redmine's own favicon tag (no second tag next to it).
 - The user preference is stored like Redmine's own preferences.
+- Colours are stored in the plugin settings (hex values only) and written into every
+  page as CSS variables. The tracker column gets
+  `<span class="branding-tracker tracker-<id>">` only for trackers with a colour; CSV
+  and PDF exports are unchanged.
 
 ### For theme authors
 
@@ -103,6 +111,23 @@ document.documentElement.setAttribute('data-branding-logo', 'theme');
 – the plugin then inserts nothing and the theme reads the meta tags. The login page
 logo (`.branding-login-logo`) is always rendered by the plugin; its base styles are
 wrapped in `:where()` so themes can override them without a specificity fight.
+
+Colours, when set, come as CSS variables in `<style id="branding-colors">`:
+
+```css
+:root { --branding-primary: …; --branding-primary-hover: …; --branding-primary-text: …; }
+.branding-tracker.tracker-3 { --branding-tracker: …; --branding-tracker-text: …; }
+```
+
+The plugin applies the primary colour to submit buttons, the selected project menu item
+and selected tabs. A theme that uses the variables itself sets
+
+```js
+document.documentElement.setAttribute('data-branding-colors', 'theme');
+```
+
+– the plugin's primary colour rules then do not apply. The tracker badge base style is
+wrapped in `:where()`.
 
 ## Development
 

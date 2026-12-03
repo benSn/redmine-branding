@@ -97,3 +97,17 @@
 .branding-login-logo + #login-form {
   margin-top: 0;
 }
+
+/* --- Tracker-Spalte: Name als Plakette -------------------------------------- */
+/* Farben kommen aus <style id="branding-colors">; in :where(), damit
+   Themes die Plakette selbst gestalten können */
+
+:where(.branding-tracker) {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--branding-tracker-text, inherit);
+  background-color: var(--branding-tracker, transparent);
+}

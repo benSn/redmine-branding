@@ -11,6 +11,7 @@ class BrandingSettingsController < ApplicationController
   def show
     @logo = RedmineBranding::Asset.new('logo')
     @favicon = RedmineBranding::Asset.new('favicon')
+    @trackers = Tracker.sorted.to_a
   end
 
   def upload
@@ -46,6 +47,23 @@ class BrandingSettingsController < ApplicationController
       )
       flash[:notice] = l(:notice_successful_update)
     end
+    redirect_to branding_settings_path
+  end
+
+  # Farbe gilt nur mit gesetztem Haken (ein Farbfeld kann nicht leer sein)
+  def update_colors
+    primary = params[:primary_enabled] == '1' ? RedmineBranding::Colors.normalize(params[:primary_color]) : nil
+
+    tracker_ids = Tracker.pluck(:id).map(&:to_s)
+    enabled = Array(params[:tracker_enabled]).map(&:to_s)
+    colors = params[:tracker_colors].respond_to?(:to_unsafe_h) ? params[:tracker_colors].to_unsafe_h : {}
+    trackers = tracker_ids.each_with_object({}) do |id, result|
+      color = RedmineBranding::Colors.normalize(colors[id])
+      result[id] = color if enabled.include?(id) && color
+    end
+
+    RedmineBranding::Settings.write('primary_color' => primary.to_s, 'tracker_colors' => trackers)
+    flash[:notice] = l(:notice_successful_update)
     redirect_to branding_settings_path
   end
 

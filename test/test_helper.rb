@@ -11,7 +11,8 @@ module RedmineBranding
     end
 
     def reset_branding
-      Setting.plugin_redmine_branding = { 'logo' => nil, 'favicon' => nil, 'login_logo' => '1', 'logo_link' => 'my_page', 'logo_link_url' => '' }
+      Setting.plugin_redmine_branding = { 'logo' => nil, 'favicon' => nil, 'login_logo' => '1', 'logo_link' => 'my_page', 'logo_link_url' => '',
+                                         'primary_color' => '', 'tracker_colors' => {} }
       FileUtils.rm_rf(RedmineBranding::Asset.directory)
     end
 

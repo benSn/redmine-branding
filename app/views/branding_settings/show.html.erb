@@ -34,6 +34,40 @@
   </fieldset>
 <% end %>
 
+<fieldset class="box tabular settings" id="branding-colors">
+  <legend><%= l(:label_branding_colors) %></legend>
+
+  <%= form_tag(branding_settings_colors_path, id: 'branding-colors-form') do %>
+    <% primary = RedmineBranding::Colors.primary %>
+    <p>
+      <label for="branding_primary_enabled"><%= l(:field_branding_primary_color) %></label>
+      <%= hidden_field_tag 'primary_enabled', '0', id: nil %>
+      <%= check_box_tag 'primary_enabled', '1', primary.present?, id: 'branding_primary_enabled' %>
+      <%= color_field_tag 'primary_color', primary || '#1d4ed8', id: 'branding_primary_color',
+                          'aria-label': l(:field_branding_primary_color) %>
+      <em class="info"><%= l(:text_branding_primary_color_hint) %></em>
+    </p>
+
+    <% if @trackers.any? %>
+      <% colors = RedmineBranding::Colors.trackers %>
+      <% @trackers.each do |tracker| %>
+        <p>
+          <label for="branding_tracker_enabled_<%= tracker.id %>"><%= tracker.name %></label>
+          <%= check_box_tag 'tracker_enabled[]', tracker.id, colors.key?(tracker.id.to_s),
+                            id: "branding_tracker_enabled_#{tracker.id}" %>
+          <%= color_field_tag "tracker_colors[#{tracker.id}]", colors[tracker.id.to_s] || '#e5e5e5',
+                              id: "branding_tracker_color_#{tracker.id}", 'aria-label': tracker.name %>
+        </p>
+      <% end %>
+      <p><em class="info"><%= l(:text_branding_tracker_colors_hint) %></em></p>
+    <% end %>
+
+    <p>
+      <%= submit_tag l(:button_save) %>
+    </p>
+  <% end %>
+</fieldset>
+
 <fieldset class="box tabular settings" id="branding-options">
   <legend><%= l(:label_branding_options) %></legend>
 

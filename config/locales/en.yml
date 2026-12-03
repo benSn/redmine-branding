@@ -32,6 +32,11 @@ en:
   text_branding_logo_link_url_placeholder: https://… or /projects/…
   error_branding_logo_link_url: Please enter a valid custom address (starting with / or https://).
 
+  label_branding_colors: Colours
+  field_branding_primary_color: Primary colour
+  text_branding_primary_color_hint: For buttons and the selected tab. Without the tick the theme's colour applies; the text colour (white or black) is chosen automatically.
+  text_branding_tracker_colors_hint: Ticked trackers are shown as a coloured badge in the tracker column of lists.
+
   error_branding_blank: Please choose a file.
   error_branding_too_large: The file is larger than %{size}.
   error_branding_type: This file format is not supported here.
