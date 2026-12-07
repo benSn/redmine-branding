@@ -126,7 +126,7 @@ Colours, when set, come as CSS variables in `<style id="branding-colors">`:
 in the text colour, for themes that draw checkboxes themselves (`appearance: none`).
 
 The plugin applies the primary colour to submit buttons, the selected project menu item,
-selected tabs and, via `accent-color`, to checkboxes, radio buttons, sliders and progress
+selected tabs, the current page in pagination and, via `accent-color`, to checkboxes, radio buttons, sliders and progress
 bars. The link colour applies to links with the specificity of Redmine's own `a:link`
 rule, so menus, tabs and buttons keep their colours. A theme that uses the variables
 itself sets

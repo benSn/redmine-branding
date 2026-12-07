@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module RedmineBranding
-  # Farben: Primärfarbe (Buttons, ausgewählte Reiter, Checkboxen …),
+  # Farben: Primärfarbe (Buttons, ausgewählte Reiter, aktuelle Seite beim
+  # Blättern, Checkboxen …),
   # Linkfarbe und je Tracker eine Farbe (Tracker-Spalte in Listen als
   # Plakette).
   #
@@ -114,7 +115,8 @@ module RedmineBranding
           background: var(--branding-primary-hover); border-color: var(--branding-primary-hover);
         }
         #{scope} #main-menu li a.selected,
-        #{scope} .tabs ul li a.selected {
+        #{scope} .tabs ul li a.selected,
+        #{scope} .pagination ul.pages li.current {
           color: var(--branding-primary-text); background: var(--branding-primary);
         }
         #{scope} { accent-color: var(--branding-primary); }

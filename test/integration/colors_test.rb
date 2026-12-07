@@ -42,6 +42,7 @@ class ColorsTest < Redmine::IntegrationTest
     get '/projects'
     text = css_select('style#branding-colors').first.text
     assert_includes text, 'html:not([data-branding-colors="theme"]) { accent-color: var(--branding-primary); }'
+    assert_includes text, 'html:not([data-branding-colors="theme"]) .pagination ul.pages li.current {'
     assert_match(/--branding-primary-check: url\("data:image\/svg\+xml,[^"]*%23ffffff[^"]*"\);/, text)
     assert_match(/--branding-primary-dash: url\("data:image\/svg\+xml,[^"]*"\);/, text)
   end
