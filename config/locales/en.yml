@@ -34,7 +34,9 @@ en:
 
   label_branding_colors: Colours
   field_branding_primary_color: Primary colour
-  text_branding_primary_color_hint: For buttons and the selected tab. Without the tick the theme's colour applies; the text colour (white or black) is chosen automatically.
+  text_branding_primary_color_hint: For buttons, the selected tab, checkboxes and radio buttons. Without the tick the theme's colour applies; the text colour (white or black) is chosen automatically.
+  field_branding_link_color: Link colour
+  text_branding_link_color_hint: For links in the content; menus, tabs and buttons keep their colour. Without the tick the theme's colour applies.
   text_branding_tracker_colors_hint: Ticked trackers are shown as a coloured badge in the tracker column of lists.
 
   error_branding_blank: Please choose a file.

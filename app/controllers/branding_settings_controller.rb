@@ -53,6 +53,7 @@ class BrandingSettingsController < ApplicationController
   # Farbe gilt nur mit gesetztem Haken (ein Farbfeld kann nicht leer sein)
   def update_colors
     primary = params[:primary_enabled] == '1' ? RedmineBranding::Colors.normalize(params[:primary_color]) : nil
+    link = params[:link_enabled] == '1' ? RedmineBranding::Colors.normalize(params[:link_color]) : nil
 
     tracker_ids = Tracker.pluck(:id).map(&:to_s)
     enabled = Array(params[:tracker_enabled]).map(&:to_s)
@@ -62,7 +63,8 @@ class BrandingSettingsController < ApplicationController
       result[id] = color if enabled.include?(id) && color
     end
 
-    RedmineBranding::Settings.write('primary_color' => primary.to_s, 'tracker_colors' => trackers)
+    RedmineBranding::Settings.write('primary_color' => primary.to_s, 'link_color' => link.to_s,
+                                    'tracker_colors' => trackers)
     flash[:notice] = l(:notice_successful_update)
     redirect_to branding_settings_path
   end

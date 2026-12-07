@@ -1,21 +1,29 @@
 # frozen_string_literal: true
 
 module RedmineBranding
-  # Farben: Primärfarbe (Buttons, ausgewählte Reiter) und je Tracker eine
-  # Farbe (Tracker-Spalte in Listen als Plakette).
+  # Farben: Primärfarbe (Buttons, ausgewählte Reiter, Checkboxen …),
+  # Linkfarbe und je Tracker eine Farbe (Tracker-Spalte in Listen als
+  # Plakette).
   #
   # Gespeichert in Setting.plugin_redmine_branding:
   #   'primary_color'  => '#1d4ed8' oder '' (Farbe des Themes)
+  #   'link_color'     => '#1d4ed8' oder '' (Farbe des Themes)
   #   'tracker_colors' => { '1' => '#dc2626', … }  nur Tracker mit Farbe
   #
   # Ausgegeben als CSS-Variablen im Kopf jeder Seite (siehe Hooks):
-  #   :root { --branding-primary; --branding-primary-hover; --branding-primary-text }
+  #   :root { --branding-primary; --branding-primary-hover; --branding-primary-text;
+  #           --branding-primary-check; --branding-primary-dash }
+  #   :root { --branding-link; --branding-link-hover }
   #   .branding-tracker.tracker-<id> { --branding-tracker; --branding-tracker-text }
   # Textfarben (weiß oder fast schwarz) ergeben sich aus dem Kontrast.
   module Colors
     HEX = /\A#\h{6}\z/
     LIGHT_TEXT = '#ffffff'
     DARK_TEXT = '#0a0a0a'
+
+    # Haken und Strich für Checkboxen (Tabler Icons, MIT)
+    CHECK = "<path d='M5 12l5 5l10 -10'/>"
+    DASH = "<path d='M5 12h14'/>"
 
     module_function
 
@@ -26,6 +34,10 @@ module RedmineBranding
 
     def primary
       normalize(Settings.read['primary_color'])
+    end
+
+    def link
+      normalize(Settings.read['link_color'])
     end
 
     def trackers
@@ -43,7 +55,7 @@ module RedmineBranding
     end
 
     def any?
-      primary.present? || trackers.any?
+      primary.present? || link.present? || trackers.any?
     end
 
     # Lesbare Textfarbe auf der Fläche: die mit dem höheren Kontrast
@@ -62,15 +74,22 @@ module RedmineBranding
 
     # CSS für den Kopf jeder Seite; leer, wenn keine Farbe gesetzt ist.
     # Themes, die die Farben selbst verwenden, setzen
-    # data-branding-colors="theme" an <html>; die Grunddarstellung der
-    # Primärfarbe gilt dann nicht.
+    # data-branding-colors="theme" an <html>; die Grunddarstellung von
+    # Primär- und Linkfarbe gilt dann nicht.
     def css
       rules = []
 
       if (color = primary)
+        text = text_on(color)
         rules << ":root { --branding-primary: #{color}; --branding-primary-hover: #{hover(color)}; " \
-                 "--branding-primary-text: #{text_on(color)}; }"
+                 "--branding-primary-text: #{text}; " \
+                 "--branding-primary-check: #{icon(CHECK, text)}; --branding-primary-dash: #{icon(DASH, text)}; }"
         rules << fallback_primary_css
+      end
+
+      if (color = link)
+        rules << ":root { --branding-link: #{color}; --branding-link-hover: #{hover(color)}; }"
+        rules << fallback_link_css
       end
 
       trackers.each do |id, color|
@@ -81,7 +100,8 @@ module RedmineBranding
       rules.join("\n")
     end
 
-    # Grunddarstellung für Themes ohne eigene Unterstützung
+    # Grunddarstellung für Themes ohne eigene Unterstützung. Checkboxen,
+    # Radios, Schieberegler und Fortschrittsbalken über accent-color.
     def fallback_primary_css
       scope = 'html:not([data-branding-colors="theme"])'
       <<~CSS.strip
@@ -97,7 +117,27 @@ module RedmineBranding
         #{scope} .tabs ul li a.selected {
           color: var(--branding-primary-text); background: var(--branding-primary);
         }
+        #{scope} { accent-color: var(--branding-primary); }
       CSS
+    end
+
+    # Links: Spezifität wie Redmines a:link (Bereich in :where()), damit
+    # Menüs, Reiter und Buttons ihre eigene Farbe behalten
+    def fallback_link_css
+      scope = ':where(html:not([data-branding-colors="theme"]))'
+      <<~CSS.strip
+        #{scope} a:link, #{scope} a:visited { color: var(--branding-link); }
+        #{scope} a:hover, #{scope} a:active { color: var(--branding-link-hover); }
+      CSS
+    end
+
+    # SVG als url() in der Textfarbe – für Themes, die Checkboxen selbst
+    # zeichnen (appearance: none); ein Hintergrundbild kann die Farbe nicht
+    # aus einer CSS-Variablen übernehmen
+    def icon(path, stroke)
+      svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#{stroke}' " \
+            "stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>#{path}</svg>"
+      %(url("data:image/svg+xml,#{ERB::Util.url_encode(svg)}"))
     end
 
     def rgb(color)

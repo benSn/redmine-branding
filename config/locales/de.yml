@@ -34,7 +34,9 @@ de:
 
   label_branding_colors: Farben
   field_branding_primary_color: Primärfarbe
-  text_branding_primary_color_hint: Für Buttons und den ausgewählten Reiter. Ohne Haken gilt die Farbe des Themes; die Schriftfarbe (weiß oder schwarz) ergibt sich automatisch.
+  text_branding_primary_color_hint: Für Buttons, den ausgewählten Reiter, Checkboxen und Auswahlknöpfe. Ohne Haken gilt die Farbe des Themes; die Schriftfarbe (weiß oder schwarz) ergibt sich automatisch.
+  field_branding_link_color: Linkfarbe
+  text_branding_link_color_hint: Für Links im Inhalt; Menüs, Reiter und Buttons behalten ihre Farbe. Ohne Haken gilt die Farbe des Themes.
   text_branding_tracker_colors_hint: Angehakte Tracker erscheinen in der Tracker-Spalte von Listen als farbige Plakette.
 
   error_branding_blank: Bitte eine Datei auswählen.

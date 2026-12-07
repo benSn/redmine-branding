@@ -27,7 +27,7 @@ Redmine::Plugin.register :redmine_branding do
   settings default: {
     'logo' => nil, 'favicon' => nil, 'login_logo' => '1',
     'logo_link' => 'my_page', 'logo_link_url' => '',
-    'primary_color' => '', 'tracker_colors' => {}
+    'primary_color' => '', 'link_color' => '', 'tracker_colors' => {}
   }
 
   menu :admin_menu, :redmine_branding,

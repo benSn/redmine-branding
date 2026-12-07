@@ -9,8 +9,9 @@ independent of the selected theme:
   address), as a default for everyone and, if they like, per user under *My account*.
 - **Logo on the login page** above the form (can be switched off).
 - **Favicon** – replaces the theme's favicon.
-- **Primary colour** for buttons and the selected tab; the text colour (white or black)
-  follows from the contrast.
+- **Primary colour** for buttons, the selected tab, checkboxes and radio buttons; the
+  text colour (white or black) follows from the contrast.
+- **Link colour** for links in the content.
 - **Tracker colours** – trackers with a colour are shown as a coloured badge in the
   tracker column of lists (issues, spent time …).
 
@@ -115,18 +116,26 @@ wrapped in `:where()` so themes can override them without a specificity fight.
 Colours, when set, come as CSS variables in `<style id="branding-colors">`:
 
 ```css
-:root { --branding-primary: …; --branding-primary-hover: …; --branding-primary-text: …; }
+:root { --branding-primary: …; --branding-primary-hover: …; --branding-primary-text: …;
+        --branding-primary-check: url(…); --branding-primary-dash: url(…); }
+:root { --branding-link: …; --branding-link-hover: …; }
 .branding-tracker.tracker-3 { --branding-tracker: …; --branding-tracker-text: …; }
 ```
 
-The plugin applies the primary colour to submit buttons, the selected project menu item
-and selected tabs. A theme that uses the variables itself sets
+`--branding-primary-check` / `--branding-primary-dash` are a check mark and a dash as SVG
+in the text colour, for themes that draw checkboxes themselves (`appearance: none`).
+
+The plugin applies the primary colour to submit buttons, the selected project menu item,
+selected tabs and, via `accent-color`, to checkboxes, radio buttons, sliders and progress
+bars. The link colour applies to links with the specificity of Redmine's own `a:link`
+rule, so menus, tabs and buttons keep their colours. A theme that uses the variables
+itself sets
 
 ```js
 document.documentElement.setAttribute('data-branding-colors', 'theme');
 ```
 
-– the plugin's primary colour rules then do not apply. The tracker badge base style is
+– the plugin's primary and link colour rules then do not apply. The tracker badge base style is
 wrapped in `:where()`.
 
 ## Development
